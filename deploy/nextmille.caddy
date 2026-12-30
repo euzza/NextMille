@@ -1,7 +1,8 @@
-# Nextmille (Odoo 18) - its own Caddy site, imported by the server's main Caddyfile.
+# Nextmille (Odoo 18) - its own Caddy site, served by maree's Caddy container
+# (mounted as /etc/caddy/nextmille.caddy by maree-compose.override.yaml, DEPLOIEMENT.md step 10).
 # Caddy obtains and renews the HTTPS certificate for this address by itself.
-# Other projects (e.g. 77-216-195-210.sslip.io) are separate site blocks: not affected.
-# Installed as /etc/caddy/nextmille.caddy (see DEPLOIEMENT.md, step 10).
+# maree (77-216-195-210.sslip.io) is a separate site block: not affected.
+# host.docker.internal = the server itself, where Odoo listens on 172.17.0.1.
 
 nextmille.77-216-195-210.sslip.io {
 	encode gzip
@@ -25,11 +26,11 @@ nextmille.77-216-195-210.sslip.io {
 
 	# Live updates (chat, notifications) go to the Odoo gevent port
 	handle /websocket* {
-		reverse_proxy 127.0.0.1:8172
+		reverse_proxy host.docker.internal:8172
 	}
 
 	handle {
-		reverse_proxy 127.0.0.1:8169 {
+		reverse_proxy host.docker.internal:8169 {
 			transport http {
 				read_timeout 720s
 				write_timeout 720s

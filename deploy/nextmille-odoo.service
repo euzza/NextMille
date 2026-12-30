@@ -1,7 +1,9 @@
 [Unit]
 Description=Odoo 18 - Nextmille
 Requires=postgresql.service
-After=network.target postgresql.service
+# Odoo listens on the Docker address 172.17.0.1, which exists once Docker is started
+After=network.target postgresql.service docker.service
+Wants=docker.service
 
 [Service]
 Type=simple

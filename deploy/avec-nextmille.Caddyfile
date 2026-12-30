@@ -1,0 +1,5 @@
+# Loaded by maree's Caddy container (see maree-compose.override.yaml).
+# 1. maree's own configuration, unchanged (the file inside the maree-web image)
+import /etc/caddy/Caddyfile
+# 2. the Nextmille site
+import /etc/caddy/nextmille.caddy

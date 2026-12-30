@@ -27,9 +27,10 @@ dbfilter = ^nextmille$
 ; Hide the database manager and the database selector
 list_db = False
 
-; ---- HTTP: only Caddy (HTTPS) talks to Odoo ----
-; Not the Odoo default ports (8069/8072), in case another Odoo already runs on the server
-http_interface = 127.0.0.1
+; ---- HTTP: only Caddy (HTTPS, in maree's Docker container) talks to Odoo ----
+; 172.17.0.1 = the server's Docker address (docker0): reachable by the Caddy container,
+; not from the internet. Ports 8169/8172 instead of the Odoo defaults, to avoid any clash.
+http_interface = 172.17.0.1
 http_port = 8169
 gevent_port = 8172
 proxy_mode = True

@@ -11,14 +11,14 @@
 | Utilisateur Linux | `nextmille` | intacts |
 | Dossiers | `/opt/nextmille`, `/var/lib/nextmille`, `/var/log/nextmille`, `/etc/nextmille`, `/var/backups/nextmille` | intacts |
 | Base PostgreSQL | rôle `nextmille`, base `nextmille` | intactes |
-| Ports Odoo (internes, non publics) | `8169` et `8172` | intacts |
+| Ports Odoo (internes, non publics) | `8169` et `8172` sur `172.17.0.1` (adresse Docker du serveur) | intacts |
 | Service | `nextmille-odoo` | intacts |
-| Serveur web (Caddy, déjà utilisé par l'autre projet) | un **nouveau** fichier `/etc/caddy/nextmille.caddy` + **une ligne** `import` ajoutée à la fin du Caddyfile | leurs blocs ne sont pas modifiés |
-| Adresse | `nextmille.77-216-195-210.sslip.io` | l'autre projet garde `77-216-195-210.sslip.io` |
+| Serveur web | le Caddy de **maree** (conteneur Docker `maree-web-1`, ports 80/443) sert aussi Nextmille, grâce à **un seul fichier ajouté** : `/opt/maree/compose.override.yaml` | aucun fichier de maree n'est modifié ; **Bloom Cake** (nginx, port 8080) n'est pas concerné |
+| Adresse | `nextmille.77-216-195-210.sslip.io` | maree garde `77-216-195-210.sslip.io`, Bloom Cake garde `:8080` |
 
 ⛔ **À NE JAMAIS FAIRE sur ce serveur** : réinstaller le VPS, `apt upgrade`, `ufw enable`,
-installer **nginx** ou **apache** (Caddy tient déjà les ports 80/443), modifier les blocs existants du Caddyfile,
-`systemctl stop caddy` / `restart caddy` (utilisez seulement `reload`), `systemctl restart postgresql`.
+modifier les fichiers de `/opt/maree` (seul `compose.override.yaml` est **ajouté**), `docker compose down` dans `/opt/maree`,
+toucher à la configuration nginx de Bloom Cake, `systemctl restart postgresql`.
 
 ⚠️ **La base de données ne va JAMAIS sur GitHub** (elle contient les noms et paiements des chauffeurs).
 Elle est envoyée directement au serveur avec `scp` (étape 5).
@@ -68,30 +68,26 @@ ls -lh "$D"
 
 ## PARTIE 2 : sur le serveur (`ssh root@77.216.195.210`)
 
-### Étape 4 : Inspecter le serveur (lecture seule, ne change rien)
+### Étape 4 : Inspection du serveur ✅ (faite le 30/12/2026)
 
+Résultat : Ubuntu 24.04.5, Python 3.12.3, 3,8 Go de RAM, 285 Go de disque libres,
+PostgreSQL **pas encore installé** (l'étape 6 installe la version 16), ports 8169/8172 libres.
+Projets déjà en place, **à ne pas toucher** :
+- **maree** : `/opt/maree`, Docker Compose, son conteneur Caddy `maree-web-1` tient les ports 80/443 ;
+- **Bloom Cake** : nginx, port 8080.
+
+Pour revérifier plus tard (lecture seule) :
 ```bash
-lsb_release -ds                            # version d'Ubuntu
-python3 --version                          # Odoo 18 : Python 3.10, 3.11 ou 3.12
-psql --version 2>/dev/null                 # version de PostgreSQL (votre ordinateur : 16)
-free -h; df -h /                           # mémoire / disque libres (il faut ~1,5 Go RAM libre, ~5 Go disque)
-ss -tlnp | grep -E ':(80|443|8169|8172|5432)\b'   # qui utilise les ports
-systemctl is-active caddy postgresql 2>/dev/null   # Caddy installé directement ? (attendu : active)
-cat /etc/caddy/Caddyfile 2>/dev/null       # configuration Caddy actuelle (l'autre projet)
-docker ps --format '{{.Names}}  {{.Image}}  {{.Ports}}' 2>/dev/null   # Caddy dans Docker ?
-ls /opt                                    # dossiers existants
+ss -tlnp | grep -E ':(80|443|8080|8169|8172|5432)\b'
+docker ps --format '{{.Names}}  {{.Image}}  {{.Ports}}'
 ```
 
-**Continuez seulement si** :
-- `python3 --version` donne 3.10, 3.11 ou 3.12 ;
-- les ports **8169 et 8172 sont libres** (rien ne s'affiche pour eux) ;
-- `systemctl is-active caddy` affiche **active** et `/etc/caddy/Caddyfile` existe
-  (Caddy installé directement sur le serveur).
-  ⛔ Si Caddy tourne **dans Docker** (il apparaît dans `docker ps`) ou si le Caddyfile est ailleurs :
-  **arrêtez-vous** et envoyez le résultat de ces commandes : l'étape 10 doit être adaptée ;
-- `/opt/nextmille` n'existe pas déjà ;
-- `nextmille.77-216-195-210.sslip.io` n'apparaît **pas** dans le Caddyfile
-  (l'autre projet utilise `77-216-195-210.sslip.io` : c'est normal).
+**Mémoire d'appoint (recommandé, n'affecte pas les autres projets)** : le serveur n'a pas de swap.
+```bash
+fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+echo '/swapfile none swap sw 0 0' >> /etc/fstab
+free -h      # la ligne "Swap" doit afficher 2.0Gi
+```
 
 **Si `psql --version` donne moins de 16** (par exemple 14 sur Ubuntu 22.04), la sauvegarde de
 l'étape 3 ne pourra pas être restaurée telle quelle. Faites-la alors en SQL simple, sur votre ordinateur :
@@ -202,45 +198,53 @@ cp /opt/nextmille/app/deploy/nextmille-odoo.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now nextmille-odoo
 systemctl status nextmille-odoo --no-pager        # doit afficher "active (running)"
-curl -sI http://127.0.0.1:8169/web/login | head -1 # doit afficher "200 OK"
+curl -sI http://172.17.0.1:8169/web/login | head -1 # doit afficher "200 OK"
 ```
 
-### Étape 10 : HTTPS avec Caddy (sans toucher à l'autre projet)
+### Étape 10 : HTTPS par le Caddy de maree (à faire à une heure calme)
 
-Caddy obtient et renouvelle **tout seul** le certificat HTTPS de la nouvelle adresse.
+Le Caddy de maree garde **sa configuration inchangée** et sert en plus le site Nextmille.
+Seul effet sur maree : **quelques secondes de coupure** pendant que son conteneur Caddy redémarre.
+Bloom Cake n'est pas concerné.
 
 ```bash
-# 10a. Copie de sécurité de la configuration actuelle de Caddy
-cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.avant-nextmille
+cd /opt/maree
 
-# 10b. Le site Nextmille dans son propre fichier
-cp /opt/nextmille/app/deploy/nextmille.caddy /etc/caddy/nextmille.caddy
-chmod 644 /etc/caddy/nextmille.caddy
+# 10a. Ajouter le fichier (le seul) dans le dossier de maree, et l'exclure de son Git
+cp /opt/nextmille/app/deploy/maree-compose.override.yaml /opt/maree/compose.override.yaml
+echo "compose.override.yaml" >> /opt/maree/.git/info/exclude
 
-# 10c. UNE ligne ajoutée à la FIN du Caddyfile (le reste n'est pas modifié)
-echo 'import /etc/caddy/nextmille.caddy' >> /etc/caddy/Caddyfile
-tail -3 /etc/caddy/Caddyfile
-
-# 10d. Vérifier AVANT d'appliquer
-caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+# 10b. VÉRIFIER la nouvelle configuration AVANT de l'appliquer (ne coupe rien)
+docker compose run --rm --no-deps web caddy validate --config /etc/caddy/avec-nextmille.Caddyfile --adapter caddyfile
 ```
 
-- Si la dernière ligne affiche **`Valid configuration`** :
+- Si la fin affiche **`Valid configuration`** : appliquez (coupure de maree : quelques secondes) :
   ```bash
-  systemctl reload caddy        # "reload" : l'autre projet continue de tourner sans coupure
+  docker compose up -d --no-deps web
+  docker compose ps                     # maree-web-1 et maree-maree-1 doivent être "Up"
   ```
-- Si elle affiche une **erreur** : **ne rechargez pas**, remettez l'ancienne configuration et envoyez-moi l'erreur :
+- Si elle affiche une **erreur** : **n'appliquez pas**, retirez le fichier et envoyez-moi l'erreur :
   ```bash
-  cp /etc/caddy/Caddyfile.avant-nextmille /etc/caddy/Caddyfile
-  rm /etc/caddy/nextmille.caddy
+  rm /opt/maree/compose.override.yaml
   ```
 
 Vérifier (le premier accès peut prendre 10 à 30 secondes, le temps que Caddy obtienne le certificat) :
 ```bash
-curl -sI https://nextmille.77-216-195-210.sslip.io/web/login | head -1     # doit afficher 200
-curl -sI https://77-216-195-210.sslip.io/ | head -1                          # l'autre projet : toujours 200
-journalctl -u caddy -n 30 --no-pager | grep -i nextmille                     # en cas de souci de certificat
+curl -sI https://77-216-195-210.sslip.io/ | head -1                         # maree : toujours 200
+curl -sI https://nextmille.77-216-195-210.sslip.io/web/login | head -1    # Nextmille : 200
+curl -sI http://77.216.195.210:8080/ | head -1                              # Bloom Cake : toujours 200
+docker logs --tail 30 maree-web-1 2>&1 | grep -i nextmille                  # en cas de souci de certificat
 ```
+
+**Retour en arrière** (maree redevient exactement comme avant) :
+```bash
+cd /opt/maree && rm compose.override.yaml && docker compose up -d --no-deps web
+```
+
+**À savoir pour maree** : `docker compose up -d --build` dans `/opt/maree` continue de fonctionner
+normalement et garde Nextmille (le fichier `compose.override.yaml` est lu automatiquement).
+Si `/opt/nextmille/app/deploy/nextmille.caddy` change après un `git pull`, appliquez-le avec :
+`cd /opt/maree && docker compose exec web caddy reload --config /etc/caddy/avec-nextmille.Caddyfile --adapter caddyfile`
 
 ### Étape 11 : Sauvegardes automatiques chaque nuit
 
@@ -287,5 +291,5 @@ systemctl start nextmille-odoo
 - Journaux Odoo : `tail -n 100 /var/log/nextmille/odoo.log`
 - Journaux du service : `journalctl -u nextmille-odoo -n 100 --no-pager`
 - Retirer complètement Nextmille sans toucher au reste :
-  `systemctl disable --now nextmille-odoo`, puis remettre `/etc/caddy/Caddyfile.avant-nextmille`
-  à la place de `/etc/caddy/Caddyfile` et `systemctl reload caddy`
+  `systemctl disable --now nextmille-odoo`, puis
+  `cd /opt/maree && rm compose.override.yaml && docker compose up -d --no-deps web`

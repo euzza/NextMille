@@ -40,7 +40,7 @@ Pour libérer un peu de mémoire : `systemctl disable --now postgresql` — Next
 ## Étape A : Récupérer la version Docker du projet (serveur)
 
 ```bash
-sudo -u nextmille git -C /opt/nextmille/app pull
+git -C /opt/nextmille/app pull
 ls /opt/nextmille/app/deploy/docker        # doit afficher : compose.yaml  odoo.conf.example
 ```
 
@@ -54,10 +54,11 @@ printf "DB_PASSWORD=%s\nPROXY_NETWORK=maree_interne\n" "$(python3 -c 'import sec
 chmod 600 .env
 
 # Mot de passe maître d'Odoo : NOTEZ-LE dans un gestionnaire de mots de passe
+# (ne copiez JAMAIS cette ligne affichée dans un message, un chat ou un e-mail)
 MAITRE=$(python3 -c 'import secrets;print(secrets.token_urlsafe(32))'); echo "Mot de passe maître : $MAITRE"
 sed "s/^admin_passwd = CHANGE_ME/admin_passwd = $MAITRE/" odoo.conf.example > odoo.conf
 chown 100:101 odoo.conf && chmod 640 odoo.conf      # lisible seulement par Odoo dans le conteneur
-grep -c CHANGE_ME odoo.conf .env                     # doit afficher 0 pour les deux
+grep -c "^admin_passwd = CHANGE_ME" odoo.conf; grep -c "^DB_PASSWORD=CHANGE_ME" .env   # doivent afficher 0 et 0
 ```
 
 ## Étape C : Démarrer la base et restaurer VOS DONNÉES (serveur)
@@ -160,7 +161,7 @@ Sur votre ordinateur : `cd ~/Desktop/projet1 && git add . && git commit -m "Mon 
 Sur le serveur :
 ```bash
 /opt/nextmille/app/deploy/backup_nextmille.sh                     # sauvegarde avant
-sudo -u nextmille git -C /opt/nextmille/app pull
+git -C /opt/nextmille/app pull
 cd /opt/nextmille/app/deploy/docker
 docker compose run --rm odoo odoo -u nextmille,nextmille_backend_theme --stop-after-init
 docker compose up -d && docker compose restart odoo

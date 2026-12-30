@@ -1025,6 +1025,32 @@ body.o_web_client,
         transform: none;
     }
 
+    /* Cartes Nextmille : une par ligne, bien espacées */
+    .o_web_client .o_nm_kanban .o_kanban_record {
+        padding: 12px 14px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .o_web_client .o_kanban_renderer .btn.nm-status {
+        min-height: 32px;
+        padding: 4px 14px !important;
+    }
+
+    /* Onglets du formulaire : Odoo met un fond blanc sur téléphone */
+    .o_web_client .o_notebook_headers .nav-tabs {
+        background-color: var(--nm-surface) !important;
+    }
+
+    /* Formulaire : en-tête qui passe à la ligne au lieu de déborder */
+    .o_web_client .o_form_statusbar {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .o_web_client .o_form_view .oe_title h1 {
+        font-size: 1.4rem !important;
+    }
+
     /* Boutons plus faciles à toucher */
     .o_web_client .o_form_statusbar .btn,
     .o_web_client .o_control_panel .btn {
@@ -1035,7 +1061,7 @@ body.o_web_client,
 /* =====================================================================
    11. STATUT CLIQUABLE DES RÈGLEMENTS (liste)
    ===================================================================== */
-.o_web_client .o_list_renderer .btn.nm-status {
+.o_web_client :is(.o_list_renderer, .o_kanban_renderer) .btn.nm-status {
     border-radius: 999px !important;
     padding: 3px 12px !important;
     font-size: 12px !important;
@@ -1045,19 +1071,23 @@ body.o_web_client,
     transition: transform .1s ease, filter .15s ease;
 }
 
-.o_web_client .o_list_renderer .btn.nm-status:hover {
+.o_web_client :is(.o_list_renderer, .o_kanban_renderer) .btn.nm-status:hover {
     filter: brightness(1.25);
     transform: scale(1.05);
 }
 
-.o_web_client .o_list_renderer .btn.nm-status-draft {
+.o_web_client :is(.o_list_renderer, .o_kanban_renderer) .btn.nm-status-draft {
     background-color: rgba(56, 189, 248, .12) !important;
     border-color: rgba(56, 189, 248, .45) !important;
     color: #7DD3FC !important;
 }
 
-.o_web_client .o_list_renderer .btn.nm-status-paid {
+.o_web_client :is(.o_list_renderer, .o_kanban_renderer) .btn.nm-status-paid {
     background-color: rgba(34, 197, 94, .14) !important;
     border-color: rgba(34, 197, 94, .50) !important;
     color: #86EFAC !important;
+}
+
+.o_web_client .o_nm_kanban .nm-amount {
+    color: var(--nm-orange) !important;
 }

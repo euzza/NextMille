@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_gestion_settlement" model="report.paperformat">
+        <field name="name">Driver Settlement (Letter)</field>
+        <field name="format">Letter</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_gestion_settlement" model="ir.actions.report">
+        <field name="name">Driver Settlement</field>
+        <field name="model">gestion.settlement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">nextmille.report_gestion_settlement</field>
+        <field name="report_file">nextmille.report_gestion_settlement</field>
+        <field name="print_report_name">object.get_print_filename()</field>
+        <field name="paperformat_id" ref="paperformat_gestion_settlement"/>
+        <field name="binding_model_id" ref="model_gestion_settlement"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Inline SVG icons: wkhtmltopdf does not reliably load icon fonts -->
+    <template id="report_gestion_settlement_icon">
+        <t t-set="fg" t-value="color or '#1f3a52'"/>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             t-att-width="size or 18" t-att-height="size or 18" t-att-fill="fg"
+             style="vertical-align: middle;">
+            <t t-if="icon == 'building'">
+                <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+            </t>
+            <t t-elif="icon == 'pin'">
+                <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </t>
+            <t t-elif="icon == 'phone'">
+                <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/>
+            </t>
+            <t t-elif="icon == 'mail'">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </t>
+            <t t-elif="icon == 'person'">
+                <path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/>
+            </t>
+            <t t-elif="icon == 'calendar'">
+                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+            </t>
+            <t t-elif="icon == 'card'">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+            </t>
+            <t t-elif="icon == 'coins'">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 8c0 1.7 3.6 3 8 3s8-1.3 8-3v3c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/>
+                <path d="M4 14c0 1.7 3.6 3 8 3s8-1.3 8-3v3c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/>
+            </t>
+            <t t-elif="icon == 'moneybag'">
+                <path d="M9 2h6l-1.5 3h-3z"/>
+                <path d="M10 6h4c3.5 2.5 6 6.5 6 10 0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6 0-3.5 2.5-7.5 6-10z"/>
+                <text x="12" y="19" text-anchor="middle" font-size="10" font-weight="bold"
+                      font-family="Helvetica, Arial, sans-serif" fill="#ffffff">$</text>
+            </t>
+            <t t-elif="icon == 'calculator'">
+                <rect x="4" y="1" width="16" height="22" rx="2"/>
+                <rect x="6.5" y="3.5" width="11" height="4.5" fill="#ffffff"/>
+                <rect x="6.5" y="10.5" width="3" height="3" fill="#ffffff"/>
+                <rect x="10.5" y="10.5" width="3" height="3" fill="#ffffff"/>
+                <rect x="14.5" y="10.5" width="3" height="3" fill="#ffffff"/>
+                <rect x="6.5" y="15" width="3" height="3" fill="#ffffff"/>
+                <rect x="10.5" y="15" width="3" height="3" fill="#ffffff"/>
+                <rect x="14.5" y="15" width="3" height="5.5" fill="#ffffff"/>
+                <rect x="6.5" y="19.5" width="7" height="1" fill="#ffffff"/>
+            </t>
+            <t t-elif="icon == 'document'">
+                <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+            </t>
+        </svg>
+    </template>
+
+    <template id="report_gestion_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-set="company" t-value="o.company_id"/>
+                    <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                    <style>
+                        .nm { font-family: Helvetica, Arial, sans-serif; color: #1c2b39; font-size: 15px; }
+                        .nm table { width: 100%; border-collapse: collapse; }
+                        .nm .nm-box { border: 1px solid #a9cdf0; border-radius: 6px; }
+                        .nm .nm-box-title { background: #e8f2fc; color: #1c2b39; font-weight: bold;
+                            padding: 6px 10px; border-bottom: 1px solid #a9cdf0; text-transform: uppercase; }
+                        .nm .nm-box-body { padding: 8px 12px; }
+                        .nm td.nm-box > .nm-box-title { border-radius: 6px 6px 0 0; }
+                        .nm .nm-ico-box { display: inline-block; background: #1f3a52; border-radius: 4px;
+                            padding: 3px; margin-right: 8px; vertical-align: middle; line-height: 0; }
+                        .nm .nm-rows td { padding: 2px 0; vertical-align: middle; }
+                        .nm .nm-rows td.ico { width: 30px; text-align: center; }
+                        .nm .nm-band { background: #1f3a52; color: #fff; font-size: 20px; font-weight: bold;
+                            padding: 6px 14px; border-radius: 4px; margin: 14px 0 6px 0; text-transform: uppercase; }
+                        .nm .nm-band-ico { display: inline-block; background: #ffffff; border-radius: 4px;
+                            padding: 3px 5px; margin-right: 12px; vertical-align: middle; line-height: 0; }
+                        .nm .nm-banner-tbl td { padding: 0; height: 72px; }
+                        .nm .nm-banner-slant { width: 40px; line-height: 0; vertical-align: top; overflow: visible; }
+                        .nm .nm-banner { background: #1f3a52; color: #fff; font-size: 25px; font-weight: bold;
+                            text-align: center; vertical-align: middle; white-space: nowrap;
+                            border-radius: 0 6px 6px 0; padding-right: 12px; }
+                        .nm .nm-company-name { font-size: 26px; font-weight: bold; color: #1f3a52; }
+                        .nm .nm-strong { font-size: 17px; font-weight: bold; }
+                        .nm .nm-details td { padding: 7px 4px; border-bottom: 1px solid #d5e6f7; }
+                        .nm .nm-details td.lbl { font-weight: bold; width: 45%; }
+                        .nm .nm-lines th { background: #e8f2fc; padding: 8px 6px; text-align: left;
+                            border: 1px solid #a9cdf0; }
+                        .nm .nm-lines td { padding: 8px 6px; word-wrap: break-word; border: 1px solid #a9cdf0; vertical-align: middle; }
+                        .nm .nm-lines .num { text-align: right; font-weight: bold; white-space: nowrap; }
+                        .nm .nm-load { font-weight: bold; font-size: 14px; }
+                        .nm .nm-type { font-style: italic; }
+                        .nm .nm-totals { background: #e8f2fc; border: 1px solid #a9cdf0; padding: 6px 10px;
+                            margin-top: 6px; font-weight: bold; }
+                        .nm .nm-ded td { padding: 6px 4px; vertical-align: middle; }
+                        .nm .nm-ded td.ico { width: 40px; }
+                        .nm .nm-ded .num { text-align: right; font-weight: bold; font-size: 16px; }
+                        .nm .nm-ded .total td { border-top: 1px solid #a9cdf0; font-weight: bold; }
+                        .nm .nm-net { font-size: 34px; font-weight: bold; color: #1f3a52; }
+                        .nm .nm-thanks { font-size: 18px; font-weight: bold; font-style: italic; margin-top: 16px; }
+                    </style>
+                    <div class="page nm">
+                        <!-- Header -->
+                        <table>
+                            <tr>
+                                <td style="width: 46%; vertical-align: middle;">
+                                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                                         style="max-height: 72px; max-width: 320px;"/>
+                                    <div t-else="" class="nm-company-name" t-out="company.name"/>
+                                </td>
+                                <td style="width: 54%; vertical-align: middle;">
+                                    <table class="nm-banner-tbl">
+                                        <tr>
+                                            <!-- Orange diagonal stripe and slanted left edge -->
+                                            <td class="nm-banner-slant">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 72"
+                                                     width="44" height="72" preserveAspectRatio="none"
+                                                     style="margin-right: -4px; position: relative;">
+                                                    <polygon points="10,0 22,0 12,72 0,72" fill="#f26b1d"/>
+                                                    <polygon points="22,0 44,0 44,72 12,72" fill="#1f3a52"/>
+                                                </svg>
+                                            </td>
+                                            <td class="nm-banner">
+                                                <!-- Delivery truck with speed lines -->
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"
+                                                     width="72" height="48" style="vertical-align: middle;">
+                                                    <rect x="1" y="6" width="5" height="1.6" rx="0.8" fill="#ffffff"/>
+                                                    <rect x="0" y="10" width="7" height="1.6" rx="0.8" fill="#ffffff"/>
+                                                    <rect x="2" y="14" width="5" height="1.6" rx="0.8" fill="#ffffff"/>
+                                                    <rect x="9" y="3" width="15" height="13" rx="1" fill="#ffffff"/>
+                                                    <path d="M25 7h5l4 5v5h-9z" fill="#ffffff"/>
+                                                    <path d="M27 8.5h2.6l2.8 3.5h-5.4z" fill="#1f3a52"/>
+                                                    <rect x="9" y="16" width="25" height="2" fill="#ffffff"/>
+                                                    <circle cx="14" cy="19.5" r="3" fill="#ffffff" stroke="#1f3a52" stroke-width="1"/>
+                                                    <circle cx="14" cy="19.5" r="1.2" fill="#1f3a52"/>
+                                                    <circle cx="29" cy="19.5" r="3" fill="#ffffff" stroke="#1f3a52" stroke-width="1"/>
+                                                    <circle cx="29" cy="19.5" r="1.2" fill="#1f3a52"/>
+                                                </svg>
+                                                <span style="vertical-align: middle; margin-left: 12px;">DRIVER SETTLEMENT</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Company / Driver / Payment details -->
+                        <table style="margin-top: 14px; border-collapse: separate; border-spacing: 0;">
+                            <tr>
+                                <td style="width: 49%; vertical-align: top;">
+                                    <div class="nm-box">
+                                        <div class="nm-box-title">
+                                            <span class="nm-ico-box">
+                                                <t t-call="nextmille.report_gestion_settlement_icon">
+                                                    <t t-set="icon" t-value="'building'"/>
+                                                    <t t-set="size" t-value="16"/>
+                                                    <t t-set="color" t-value="'#ffffff'"/>
+                                                </t>
+                                            </span>
+                                            <span style="vertical-align: middle;">Company Information</span>
+                                        </div>
+                                        <div class="nm-box-body">
+                                            <table class="nm-rows">
+                                                <tr>
+                                                    <td class="ico">
+                                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                                            <t t-set="icon" t-value="'pin'"/>
+                                                        </t>
+                                                    </td>
+                                                    <td>
+                                                        <div class="nm-strong" t-out="company.name"/>
+                                                        <div t-if="company.street">
+                                                            <t t-out="company.street"/><t t-if="company.street2">, <t t-out="company.street2"/></t>
+                                                        </div>
+                                                        <div t-if="company.city">
+                                                            <t t-out="company.city"/><t t-if="company.state_id">, <t t-out="company.state_id.code"/></t>
+                                                            <t t-out="company.zip"/>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr t-if="company.phone">
+                                                    <td class="ico">
+                                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                                            <t t-set="icon" t-value="'phone'"/>
+                                                        </t>
+                                                    </td>
+                                                    <td t-out="company.phone"/>
+                                                </tr>
+                                                <tr t-if="company.email">
+                                                    <td class="ico">
+                                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                                            <t t-set="icon" t-value="'mail'"/>
+                                                        </t>
+                                                    </td>
+                                                    <td t-out="company.email"/>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="nm-box" style="margin-top: 10px;">
+                                        <div class="nm-box-title">
+                                            <span class="nm-ico-box">
+                                                <t t-call="nextmille.report_gestion_settlement_icon">
+                                                    <t t-set="icon" t-value="'person'"/>
+                                                    <t t-set="size" t-value="16"/>
+                                                    <t t-set="color" t-value="'#ffffff'"/>
+                                                </t>
+                                            </span>
+                                            <span style="vertical-align: middle;">Driver Information</span>
+                                        </div>
+                                        <div class="nm-box-body">
+                                            <table class="nm-rows">
+                                                <tr>
+                                                    <td class="ico">
+                                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                                            <t t-set="icon" t-value="'person'"/>
+                                                        </t>
+                                                    </td>
+                                                    <td class="nm-strong" t-out="o.driver_id.name"/>
+                                                </tr>
+                                                <tr t-if="o.driver_id.email">
+                                                    <td class="ico">
+                                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                                            <t t-set="icon" t-value="'mail'"/>
+                                                        </t>
+                                                    </td>
+                                                    <td t-out="o.driver_id.email"/>
+                                                </tr>
+                                                <tr t-if="o.driver_id.phone">
+                                                    <td class="ico">
+                                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                                            <t t-set="icon" t-value="'phone'"/>
+                                                        </t>
+                                                    </td>
+                                                    <td t-out="o.driver_id.phone"/>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="width: 2%;"/>
+                                <td class="nm-box" style="width: 49%; vertical-align: top;">
+                                    <div class="nm-box-title">
+                                        <span class="nm-ico-box">
+                                            <t t-call="nextmille.report_gestion_settlement_icon">
+                                                <t t-set="icon" t-value="'calendar'"/>
+                                                <t t-set="size" t-value="16"/>
+                                                <t t-set="color" t-value="'#ffffff'"/>
+                                            </t>
+                                        </span>
+                                        <span style="vertical-align: middle;">Payment Details</span>
+                                    </div>
+                                    <div class="nm-box-body">
+                                        <table class="nm-details">
+                                            <tr>
+                                                <td class="lbl">Payment Date:</td>
+                                                <td t-out="o.payment_date.strftime('%m-%d-%Y')"/>
+                                            </tr>
+                                            <tr>
+                                                <td class="lbl">Payment Mode:</td>
+                                                <td><span t-field="o.payment_mode"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="lbl">Contract Type:</td>
+                                                <td><span t-field="o.contract_type"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="lbl">Reference:</td>
+                                                <td t-out="o.reference or '-'"/>
+                                            </tr>
+                                            <tr>
+                                                <td class="lbl">Settlement No.:</td>
+                                                <td t-out="o.name"/>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Payments -->
+                        <div class="nm-band">
+                            <span class="nm-band-ico">
+                                <t t-call="nextmille.report_gestion_settlement_icon">
+                                    <t t-set="icon" t-value="'card'"/>
+                                    <t t-set="size" t-value="22"/>
+                                </t>
+                            </span>
+                            <span style="vertical-align: middle;">Payments</span>
+                        </div>
+                        <table class="nm-lines" style="table-layout: fixed;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Load No.</th>
+                                    <th style="width: 25%;">P/U</th>
+                                    <th style="width: 25%;">D/L</th>
+                                    <th style="width: 25%; text-align: right;">Driver Pay</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td class="nm-load" t-out="line.load_number"/>
+                                    <td>
+                                        <strong t-out="line.pickup_location"/>
+                                        <div t-if="line.pickup_date" t-out="line.pickup_date.strftime('%m-%d-%Y')"/>
+                                    </td>
+                                    <td>
+                                        <strong t-out="line.delivery_location"/>
+                                        <div t-if="line.delivery_date" t-out="line.delivery_date.strftime('%m-%d-%Y')"/>
+                                    </td>
+                                    <td class="num" t-out="line.driver_pay" t-options="money"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="nm-totals">
+                            <tr>
+                                <td style="width: 50%;">Total Payments: <t t-out="o.total_payments" t-options="money"/></td>
+                                <td style="width: 50%; text-align: right;">Payment Balance: <t t-out="o.payment_balance" t-options="money"/></td>
+                            </tr>
+                        </table>
+
+                        <!-- Deductions -->
+                        <div class="nm-band">
+                            <span class="nm-band-ico">
+                                <t t-call="nextmille.report_gestion_settlement_icon">
+                                    <t t-set="icon" t-value="'coins'"/>
+                                    <t t-set="size" t-value="22"/>
+                                </t>
+                            </span>
+                            <span style="vertical-align: middle;">Deductions</span>
+                        </div>
+                        <div class="nm-box nm-box-body">
+                            <table class="nm-ded">
+                                <tr>
+                                    <td class="ico">
+                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                            <t t-set="icon" t-value="'moneybag'"/>
+                                            <t t-set="size" t-value="26"/>
+                                        </t>
+                                    </td>
+                                    <td>Settlement Fee</td>
+                                    <td class="num" t-out="o.settlement_fee" t-options="money"/>
+                                </tr>
+                                <tr>
+                                    <td class="ico">
+                                        <t t-call="nextmille.report_gestion_settlement_icon">
+                                            <t t-set="icon" t-value="'calculator'"/>
+                                            <t t-set="size" t-value="26"/>
+                                        </t>
+                                    </td>
+                                    <td>Company Fee <t t-out="'%g' % o.company_fee_percent"/>%</td>
+                                    <td class="num" t-out="o.company_fee" t-options="money"/>
+                                </tr>
+                                <tr class="total">
+                                    <td/>
+                                    <td>Total Deductions Amount</td>
+                                    <td class="num" t-out="o.total_deductions" t-options="money"/>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="nm-band">
+                            <span class="nm-band-ico">
+                                <t t-call="nextmille.report_gestion_settlement_icon">
+                                    <t t-set="icon" t-value="'document'"/>
+                                    <t t-set="size" t-value="22"/>
+                                </t>
+                            </span>
+                            <span style="vertical-align: middle;">Summary</span>
+                        </div>
+                        <div class="nm-box nm-box-body">
+                            <table>
+                                <tr>
+                                    <td style="width: 50%; vertical-align: middle; border-right: 1px solid #a9cdf0; padding-right: 14px;">
+                                        <table class="nm-ded">
+                                            <tr>
+                                                <td class="ico" rowspan="2" style="width: 56px;">
+                                                    <t t-call="nextmille.report_gestion_settlement_icon">
+                                                        <t t-set="icon" t-value="'moneybag'"/>
+                                                        <t t-set="size" t-value="44"/>
+                                                    </t>
+                                                </td>
+                                                <td>Payment Balance</td>
+                                                <td class="num" t-out="o.payment_balance" t-options="money"/>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Deductions</td>
+                                                <td class="num" t-out="o.total_deductions" t-options="money"/>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    <td style="width: 50%; vertical-align: middle; padding-left: 18px;">
+                                        <table>
+                                            <tr>
+                                                <td style="width: 56px; vertical-align: middle;">
+                                                    <t t-call="nextmille.report_gestion_settlement_icon">
+                                                        <t t-set="icon" t-value="'card'"/>
+                                                        <t t-set="size" t-value="44"/>
+                                                    </t>
+                                                </td>
+                                                <td style="vertical-align: middle;">
+                                                    <div style="font-weight: bold;">Total Payment Amount</div>
+                                                    <div class="nm-net" t-out="o.net_amount" t-options="money"/>
+                                                    <div>YTD Net: <strong t-out="o.ytd_net" t-options="money"/></div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <table style="margin-top: 16px;">
+                            <tr>
+                                <td class="nm-thanks">Thank you for your hard work!</td>
+                                <td style="text-align: right;" t-out="company.name"/>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo> 

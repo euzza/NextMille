@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_gestion_settlement" model="ir.sequence">
+        <field name="name">Driver Settlement</field>
+        <field name="code">gestion.settlement</field>
+        <field name="prefix">SET/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

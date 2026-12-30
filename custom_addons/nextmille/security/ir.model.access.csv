@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gestion_driver_user,gestion.driver.user,model_gestion_driver,group_nextmille_user,1,1,1,0
+access_gestion_driver_manager,gestion.driver.manager,model_gestion_driver,group_nextmille_manager,1,1,1,1
+access_gestion_settlement_user,gestion.settlement.user,model_gestion_settlement,group_nextmille_user,1,1,1,0
+access_gestion_settlement_manager,gestion.settlement.manager,model_gestion_settlement,group_nextmille_manager,1,1,1,1
+access_gestion_settlement_line_user,gestion.settlement.line.user,model_gestion_settlement_line,group_nextmille_user,1,1,1,1
+access_gestion_settlement_import_user,gestion.settlement.import.user,model_gestion_settlement_import,group_nextmille_user,1,1,1,1

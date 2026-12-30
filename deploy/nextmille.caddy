@@ -1,0 +1,39 @@
+# Nextmille (Odoo 18) - its own Caddy site, imported by the server's main Caddyfile.
+# Caddy obtains and renews the HTTPS certificate for this address by itself.
+# Other projects (e.g. 77-216-195-210.sslip.io) are separate site blocks: not affected.
+# Installed as /etc/caddy/nextmille.caddy (see DEPLOIEMENT.md, step 10).
+
+nextmille.77-216-195-210.sslip.io {
+	encode gzip
+
+	request_body {
+		max_size 50MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# The database manager must never be reachable from the internet
+	handle /web/database/* {
+		respond 404
+	}
+
+	# Live updates (chat, notifications) go to the Odoo gevent port
+	handle /websocket* {
+		reverse_proxy 127.0.0.1:8172
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8169 {
+			transport http {
+				read_timeout 720s
+				write_timeout 720s
+			}
+		}
+	}
+}

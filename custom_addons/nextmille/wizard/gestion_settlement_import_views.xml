@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="gestion_settlement_import_view_form" model="ir.ui.view">
+        <field name="name">gestion.settlement.import.form</field>
+        <field name="model">gestion.settlement.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Loads">
+                <group>
+                    <group>
+                        <field name="driver_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="payment_date"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <field name="raw_text" nolabel="1"
+                       placeholder="Paste the loads here, e.g.&#10;111669RPS  LOAD - COMPLETED  Dec 21 - Dec 22, 2026  SVA2->SVA2-SHUTTLE  0 MI&#10;$832.32"/>
+                <div class="d-flex justify-content-between align-items-center mt-3 mb-1">
+                    <strong><field name="load_count" class="d-inline"/> load(s) to import</strong>
+                    <strong>Total: <field name="total_amount" class="d-inline"/></strong>
+                </div>
+                <field name="preview_html" nolabel="1" readonly="1"/>
+                <footer>
+                    <button name="action_import" type="object" string="Create Settlement"
+                            class="btn-primary" invisible="load_count == 0"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gestion_settlement_import" model="ir.actions.act_window">
+        <field name="name">Import Loads</field>
+        <field name="res_model">gestion.settlement.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

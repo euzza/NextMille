@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.vscode/
+
+# Local / secret configuration (only the *.example files are versioned)
+odoo.conf
+*.conf
+!deploy/*.conf.example
+
+# Odoo data, logs, backups
+filestore/
+*.log
+*.dump
+*.sql
+*.zip
+.env

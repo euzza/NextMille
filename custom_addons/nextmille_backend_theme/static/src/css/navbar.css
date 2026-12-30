@@ -1,0 +1,1063 @@
+/* =====================================================================
+   NEXTMILLE — Thème backend Odoo 18 — MODE SOMBRE
+   Bleu nuit + accents orange
+   ===================================================================== */
+
+:root,
+.o_web_client {
+    /* ---- Palette Nextmille ---- */
+    --nm-bg:          #0B1524;   /* fond de l'application */
+    --nm-surface:     #111F35;   /* cartes, formulaires, tableaux */
+    --nm-surface-2:   #172A47;   /* en-têtes, éléments surélevés */
+    --nm-surface-3:   #1E3558;   /* survol */
+    --nm-navbar:      #070F1B;
+    --nm-border:      #22395C;
+    --nm-border-soft: #1A2E4C;
+    --nm-text:        #E4EAF3;
+    --nm-text-strong: #FFFFFF;
+    --nm-text-muted:  #93A3BB;
+    --nm-orange:      #F28C28;
+    --nm-orange-hover:#FFA247;
+    --nm-orange-soft: rgba(242, 140, 40, .12);
+    --nm-focus:       0 0 0 3px rgba(242, 140, 40, .30);
+    --nm-radius:      10px;
+    --nm-radius-sm:   6px;
+    --nm-shadow:      0 2px 6px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .25);
+
+    /* ---- Variables Bootstrap / Odoo réutilisées partout ---- */
+    color-scheme: dark;
+    --o-webclient-color-scheme: dark;
+    --o-navbar-height: 60px;
+
+    --body-bg: var(--nm-bg);
+    --body-bg-rgb: 11, 21, 36;
+    --body-color: var(--nm-text);
+    --body-color-rgb: 228, 234, 243;
+    --emphasis-color: #FFFFFF;
+    --emphasis-color-rgb: 255, 255, 255;
+    --heading-color: var(--nm-text-strong);
+    --secondary-color: rgba(228, 234, 243, .70);
+    --secondary-color-rgb: 228, 234, 243;
+    --tertiary-color: rgba(228, 234, 243, .50);
+    --secondary-bg: var(--nm-surface-2);
+    --secondary-bg-rgb: 23, 42, 71;
+    --tertiary-bg: var(--nm-surface);
+    --tertiary-bg-rgb: 17, 31, 53;
+    --light: var(--nm-surface-2);
+    --light-rgb: 23, 42, 71;
+    --light-bg-subtle: var(--nm-surface-2);
+    --secondary-bg-subtle: var(--nm-surface-2);
+    --border-color: var(--nm-border);
+    --border-color-translucent: rgba(255, 255, 255, .10);
+    --link-color: var(--nm-orange);
+    --link-color-rgb: 242, 140, 40;
+    --link-hover-color: var(--nm-orange-hover);
+    --link-hover-color-rgb: 255, 162, 71;
+    --highlight-bg: rgba(242, 140, 40, .30);
+    --highlight-color: #FFFFFF;
+    --o-input-border-color: var(--nm-border);
+    --o-caret-color: var(--nm-orange);
+}
+
+/* =====================================================================
+   1. BASE
+   ===================================================================== */
+html,
+body.o_web_client,
+.o_web_client .o_action_manager,
+.o_web_client .o_action,
+.o_web_client .o_content {
+    background-color: var(--nm-bg) !important;
+    color: var(--nm-text);
+}
+
+.o_web_client h1, .o_web_client h2, .o_web_client h3,
+.o_web_client h4, .o_web_client h5, .o_web_client h6 {
+    color: var(--nm-text-strong);
+}
+
+/* Classes utilitaires Odoo/Bootstrap codées en clair → sombre */
+.o_web_client .bg-view,
+.o_web_client .bg-white,
+.o_web_client .bg-body,
+.o_web_client .text-bg-view {
+    --background-color: var(--nm-surface) !important;
+    background-color: var(--nm-surface) !important;
+}
+
+.o_web_client .bg-100,
+.o_web_client .bg-200,
+.o_web_client .bg-light,
+.o_web_client .bg-300,
+.o_web_client .text-bg-light {
+    --background-color: var(--nm-surface-2) !important;
+    background-color: var(--nm-surface-2) !important;
+}
+
+.o_web_client .text-900,
+.o_web_client .text-800,
+.o_web_client .text-dark,
+.o_web_client .text-black,
+.o_web_client .text-body,
+.o_web_client .text-bg-view,
+.o_web_client .text-bg-light,
+.o_web_client .text-bg-100,
+.o_web_client .text-bg-200 {
+    --color: var(--nm-text) !important;
+    color: var(--nm-text) !important;
+}
+
+.o_web_client .text-700,
+.o_web_client .text-600,
+.o_web_client .text-500,
+.o_web_client .text-muted,
+.o_web_client .text-secondary {
+    --color: var(--nm-text-muted) !important;
+    color: var(--nm-text-muted) !important;
+}
+
+.o_web_client hr {
+    border-color: var(--nm-border);
+    opacity: 1;
+}
+
+.o_web_client a:not(.btn):not(.dropdown-item):not(.nav-link):not(.o_nav_entry):not(.o_menu_brand) {
+    color: var(--nm-orange);
+}
+
+.o_web_client a:not(.btn):not(.dropdown-item):not(.nav-link):not(.o_nav_entry):not(.o_menu_brand):hover {
+    color: var(--nm-orange-hover);
+}
+
+.o_web_client ::selection {
+    background: rgba(242, 140, 40, .40);
+    color: #FFFFFF;
+}
+
+/* =====================================================================
+   2. BARRE DE NAVIGATION
+   ===================================================================== */
+.o_web_client .o_main_navbar {
+    --NavBar-entry-color: rgba(255, 255, 255, .80);
+    --NavBar-entry-color--hover: #FFFFFF;
+    --NavBar-entry-color--active: #FFFFFF;
+    --NavBar-entry-backgroundColor: transparent;
+    --NavBar-entry-backgroundColor--hover: rgba(255, 255, 255, .06);
+    --NavBar-entry-backgroundColor--focus: rgba(255, 255, 255, .06);
+    --NavBar-entry-backgroundColor--active: rgba(242, 140, 40, .10);
+    --NavBar-entry-borderColor-active: transparent;
+    --NavBar-brand-color: #FFFFFF;
+    --o-navbar-badge-bg: var(--nm-orange);
+    --o-navbar-badge-color: var(--nm-navbar);
+    --o-navbar-badge-text-shadow: none;
+
+    position: relative;
+    background: var(--nm-navbar) !important;
+    border-bottom: 0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+}
+
+/* Liseré orange sous la barre */
+.o_web_client .o_main_navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--nm-orange) 0%, #FFB15C 50%, var(--nm-orange) 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Nom de l'application */
+.o_main_navbar .o_menu_brand {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: .3px;
+    color: #FFFFFF !important;
+    padding-right: 22px !important;
+}
+
+/* Entrées du menu (Drivers, Settlements, ...) */
+.o_main_navbar .o_menu_sections .o_nav_entry,
+.o_main_navbar .o_menu_sections .dropdown-toggle {
+    position: relative;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: var(--nm-radius-sm);
+    margin: 0 2px;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+/* Barre orange animée sous l'entrée active / survolée */
+.o_main_navbar .o_menu_sections .o_nav_entry::after,
+.o_main_navbar .o_menu_sections .dropdown-toggle::after {
+    content: "" !important;
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+    height: 2px;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 2px;
+    background: var(--nm-orange);
+    transform: scaleX(0);
+    transition: transform .2s ease;
+}
+
+.o_main_navbar .o_menu_sections .o_nav_entry:hover::after,
+.o_main_navbar .o_menu_sections .dropdown-toggle:hover::after,
+.o_main_navbar .o_menu_sections .o_nav_entry.active::after,
+.o_main_navbar .o_menu_sections .dropdown-toggle.show::after {
+    transform: scaleX(1);
+}
+
+.o_main_navbar .o_menu_sections .dropdown-toggle.show {
+    color: var(--nm-orange) !important;
+}
+
+/* Icône applications */
+.o_main_navbar .o_navbar_apps_menu .dropdown-toggle {
+    color: #FFFFFF !important;
+    font-size: 22px !important;
+    transition: color .15s ease;
+}
+
+.o_main_navbar .o_navbar_apps_menu .dropdown-toggle:hover {
+    color: var(--nm-orange) !important;
+}
+
+/* Icônes de droite */
+.o_main_navbar .o_menu_systray .o_nav_entry,
+.o_main_navbar .o_menu_systray .dropdown-toggle {
+    color: rgba(255, 255, 255, .80) !important;
+    font-size: 17px !important;
+    border-radius: var(--nm-radius-sm);
+}
+
+.o_main_navbar .o_menu_systray .o_nav_entry:hover,
+.o_main_navbar .o_menu_systray .dropdown-toggle:hover {
+    color: var(--nm-orange) !important;
+}
+
+.o_main_navbar .o_menu_systray .o_avatar,
+.o_main_navbar .o_menu_systray .o_user_menu img {
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 2px var(--nm-orange);
+}
+
+/* =====================================================================
+   3. PANNEAU DE CONTRÔLE (fil d'Ariane, recherche, boutons)
+   ===================================================================== */
+.o_web_client .o_control_panel {
+    background-color: var(--nm-surface) !important;
+    border-bottom: 1px solid var(--nm-border) !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+.o_control_panel .breadcrumb {
+    --breadcrumb-divider-color: var(--nm-text-muted);
+    --breadcrumb-item-active-color: #FFFFFF;
+}
+
+.o_control_panel .breadcrumb-item,
+.o_control_panel .breadcrumb-item a {
+    font-size: 15px;
+    color: var(--nm-text-muted) !important;
+}
+
+.o_control_panel .breadcrumb-item a:hover {
+    color: var(--nm-orange) !important;
+}
+
+.o_control_panel .breadcrumb-item.active,
+.o_control_panel .o_last_breadcrumb_item,
+.o_control_panel .o_last_breadcrumb_item span {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 17px;
+}
+
+/* Barre de recherche */
+.o_web_client .o_searchview {
+    --SearchBar-background-color: var(--nm-bg);
+    background-color: var(--nm-bg) !important;
+    border: 1px solid var(--nm-border) !important;
+    border-radius: var(--nm-radius-sm) !important;
+    padding: 5px 10px !important;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.o_web_client .o_searchview:focus-within {
+    border-color: var(--nm-orange) !important;
+    box-shadow: var(--nm-focus);
+}
+
+.o_web_client .o_searchview input {
+    color: var(--nm-text) !important;
+}
+
+.o_web_client .o_searchview input::placeholder {
+    color: var(--nm-text-muted) !important;
+}
+
+.o_web_client .o_searchview_facet {
+    border-radius: var(--nm-radius-sm) !important;
+    overflow: hidden;
+    background-color: var(--nm-surface-2) !important;
+    border: 1px solid var(--nm-border) !important;
+}
+
+.o_web_client .o_searchview_facet .o_searchview_facet_label {
+    background-color: var(--nm-orange) !important;
+    color: var(--nm-navbar) !important;
+}
+
+.o_web_client .o_searchview_facet .o_facet_values {
+    color: var(--nm-text) !important;
+}
+
+/* Pagination & sélecteurs de vue */
+.o_web_client .o_pager_value,
+.o_web_client .o_pager_counter {
+    color: var(--nm-text-muted) !important;
+}
+
+.o_web_client .o_cp_switch_buttons .btn.active {
+    background-color: var(--nm-orange-soft) !important;
+    color: var(--nm-orange) !important;
+}
+
+/* =====================================================================
+   4. BOUTONS
+   ===================================================================== */
+.o_web_client .btn {
+    border-radius: var(--nm-radius-sm);
+    font-weight: 500;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+/* Bouton principal : orange, texte bleu nuit (contraste élevé) */
+.o_web_client .btn-primary {
+    --btn-color: var(--nm-navbar);
+    --btn-bg: var(--nm-orange);
+    --btn-border-color: var(--nm-orange);
+    --btn-hover-color: var(--nm-navbar);
+    --btn-hover-bg: var(--nm-orange-hover);
+    --btn-hover-border-color: var(--nm-orange-hover);
+    --btn-active-color: var(--nm-navbar);
+    --btn-active-bg: var(--nm-orange-hover);
+    --btn-active-border-color: var(--nm-orange-hover);
+    --btn-disabled-color: var(--nm-navbar);
+    --btn-disabled-bg: var(--nm-orange);
+    --btn-disabled-border-color: var(--nm-orange);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(242, 140, 40, .25);
+}
+
+.o_web_client .btn-primary:focus-visible {
+    box-shadow: var(--nm-focus) !important;
+}
+
+/* Boutons secondaires */
+.o_web_client .btn-secondary,
+.o_web_client .btn-light,
+.o_web_client .btn-outline-secondary {
+    --btn-color: var(--nm-text);
+    --btn-bg: var(--nm-surface-2);
+    --btn-border-color: var(--nm-border);
+    --btn-hover-color: #FFFFFF;
+    --btn-hover-bg: var(--nm-surface-3);
+    --btn-hover-border-color: var(--nm-orange);
+    --btn-active-color: #FFFFFF;
+    --btn-active-bg: var(--nm-surface-3);
+    --btn-active-border-color: var(--nm-orange);
+    --btn-disabled-color: var(--nm-text-muted);
+    --btn-disabled-bg: var(--nm-surface-2);
+    --btn-disabled-border-color: var(--nm-border);
+}
+
+.o_web_client .btn-link {
+    --btn-color: var(--nm-orange);
+    --btn-hover-color: var(--nm-orange-hover);
+    --btn-active-color: var(--nm-orange-hover);
+}
+
+.o_web_client .btn-outline-primary {
+    --btn-color: var(--nm-orange);
+    --btn-border-color: var(--nm-orange);
+    --btn-hover-color: var(--nm-navbar);
+    --btn-hover-bg: var(--nm-orange);
+    --btn-hover-border-color: var(--nm-orange);
+}
+
+/* =====================================================================
+   5. FORMULAIRES
+   ===================================================================== */
+.o_web_client .o_form_view,
+.o_web_client .o_form_view .o_form_sheet_bg {
+    background-color: var(--nm-bg) !important;
+}
+
+.o_web_client .o_form_view .o_form_sheet {
+    background-color: var(--nm-surface) !important;
+    border: 1px solid var(--nm-border) !important;
+    border-radius: var(--nm-radius) !important;
+    box-shadow: var(--nm-shadow) !important;
+    margin-top: 16px !important;
+    margin-bottom: 24px !important;
+}
+
+/* Barre de statut */
+.o_web_client .o_form_view .o_form_statusbar {
+    background-color: transparent;
+    border-bottom: 0 !important;
+}
+
+.o_web_client .o_field_statusbar > .o_statusbar_status {
+    --o-statusbar-border: var(--nm-bg);
+    --o-statusbar-background-active: var(--nm-orange);
+    --o-statusbar-border-active: var(--nm-orange);
+    --o-statusbar-background-hover: var(--nm-surface-3);
+}
+
+.o_web_client .o_field_statusbar .o_arrow_button {
+    background-color: var(--nm-surface-2) !important;
+    color: var(--nm-text-muted) !important;
+}
+
+.o_web_client .o_field_statusbar .o_arrow_button:hover {
+    background-color: var(--nm-surface-3) !important;
+    color: #FFFFFF !important;
+}
+
+.o_web_client .o_field_statusbar .o_arrow_button.o_arrow_button_current {
+    background-color: var(--nm-orange) !important;
+    color: var(--nm-navbar) !important;
+    font-weight: 700;
+}
+
+/* Titre du formulaire */
+.o_web_client .o_form_view .oe_title h1,
+.o_web_client .o_form_view .oe_title h1 input,
+.o_web_client .o_form_view .oe_title h1 .o_field_widget {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Titres de groupes : soulignés en orange */
+.o_web_client .o_form_view .o_horizontal_separator {
+    color: var(--nm-orange) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 13px !important;
+    letter-spacing: .6px;
+    border-bottom: 1px solid var(--nm-border) !important;
+    padding-bottom: 6px;
+}
+
+/* Libellés */
+.o_web_client .o_form_view .o_form_label,
+.o_web_client .o_form_view label.o_form_label {
+    color: var(--nm-text-muted) !important;
+    font-weight: 600 !important;
+}
+
+/* Champs de saisie */
+.o_web_client .o_input,
+.o_web_client .form-control,
+.o_web_client .form-select,
+.o_web_client .o_field_widget input,
+.o_web_client .o_field_widget textarea,
+.o_web_client .o_field_widget select {
+    color: var(--nm-text) !important;
+    background-color: transparent;
+    border-color: var(--nm-border);
+}
+
+.o_web_client .form-control,
+.o_web_client .form-select {
+    background-color: var(--nm-bg) !important;
+}
+
+.o_web_client .o_input::placeholder,
+.o_web_client .form-control::placeholder {
+    color: rgba(147, 163, 187, .60) !important;
+}
+
+.o_web_client .o_input:hover,
+.o_web_client .o_field_widget:hover .o_input {
+    border-color: var(--nm-text-muted) !important;
+}
+
+.o_web_client .o_input:focus,
+.o_web_client .form-control:focus,
+.o_web_client .form-select:focus,
+.o_web_client .o_field_widget:focus-within .o_input {
+    border-color: var(--nm-orange) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.o_web_client .o_required_modifier .o_input {
+    border-bottom: 2px solid rgba(242, 140, 40, .55) !important;
+}
+
+.o_web_client .o_field_invalid .o_input,
+.o_web_client .o_field_invalid input {
+    border-color: #F87171 !important;
+}
+
+/* Cases à cocher */
+.o_web_client .form-check-input {
+    background-color: var(--nm-bg);
+    border-color: var(--nm-text-muted);
+}
+
+.o_web_client .form-check-input:checked {
+    background-color: var(--nm-orange) !important;
+    border-color: var(--nm-orange) !important;
+}
+
+/* Onglets (notebook) */
+.o_web_client .nav-tabs {
+    --nav-tabs-border-color: var(--nm-border);
+    --nav-tabs-link-active-bg: transparent;
+    --nav-tabs-link-active-color: #FFFFFF;
+    --nav-tabs-link-active-border-color: transparent;
+    --nav-tabs-link-hover-border-color: transparent;
+}
+
+.o_web_client .o_notebook .nav-tabs .nav-link {
+    border: 0 !important;
+    border-bottom: 3px solid transparent !important;
+    color: var(--nm-text-muted) !important;
+    font-weight: 600;
+    background: transparent !important;
+    padding: 10px 18px !important;
+    transition: color .15s ease, border-color .15s ease;
+}
+
+.o_web_client .o_notebook .nav-tabs .nav-link:hover {
+    color: #FFFFFF !important;
+    border-bottom-color: var(--nm-border) !important;
+}
+
+.o_web_client .o_notebook .nav-tabs .nav-link.active {
+    color: #FFFFFF !important;
+    border-bottom-color: var(--nm-orange) !important;
+}
+
+/* Boutons intelligents (smart buttons) */
+.o_web_client .oe_button_box .oe_stat_button {
+    background-color: var(--nm-surface) !important;
+    color: var(--nm-text) !important;
+    border-color: var(--nm-border) !important;
+}
+
+.o_web_client .oe_button_box .oe_stat_button:hover {
+    background-color: var(--nm-surface-2) !important;
+}
+
+.o_web_client .oe_button_box .oe_stat_button .o_button_icon,
+.o_web_client .oe_button_box .oe_stat_button .o_stat_value {
+    color: var(--nm-orange) !important;
+}
+
+/* Chatter */
+.o_web_client .o-mail-Form-chatter,
+.o_web_client .o-mail-Chatter,
+.o_web_client .o-mail-Chatter-top {
+    background-color: var(--nm-bg) !important;
+}
+
+.o_web_client .o-mail-Message {
+    background-color: transparent !important;
+}
+
+.o_web_client .o-mail-Message-bubble,
+.o_web_client .o-mail-Composer-input {
+    background-color: var(--nm-surface-2) !important;
+    color: var(--nm-text) !important;
+    border-color: var(--nm-border) !important;
+}
+
+/* =====================================================================
+   6. VUE LISTE (tableaux encadrés avec grille)
+   ===================================================================== */
+.o_web_client .o_list_renderer {
+    --ListRenderer-thead-bg-color: var(--nm-surface-2);
+    --ListRenderer-thead-bg-active-color: var(--nm-surface-3);
+    --ListRenderer-thead-border-end-color: var(--nm-border);
+    --ListRenderer-tfoot-bg-color: var(--nm-surface-2);
+    background-color: var(--nm-surface) !important;
+    border: 1px solid var(--nm-border);
+    border-radius: var(--nm-radius);
+    box-shadow: var(--nm-shadow);
+    margin: 16px;
+    overflow: auto;
+}
+
+.o_web_client .o_list_renderer .o_list_table,
+.o_web_client .table {
+    --table-color: var(--nm-text);
+    --table-bg: var(--nm-surface);
+    --table-border-color: var(--nm-border-soft);
+    --table-striped-color: var(--nm-text);
+    --table-hover-color: #FFFFFF;
+    --table-hover-bg: var(--nm-orange-soft);
+    --table-active-color: #FFFFFF;
+    --table-active-bg: var(--nm-surface-3);
+    color: var(--nm-text);
+    margin-bottom: 0;
+}
+
+/* En-tête */
+.o_web_client .o_list_renderer thead th {
+    background-color: var(--nm-surface-2) !important;
+    color: var(--nm-text-muted) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 13px 12px !important;
+    border-bottom: 2px solid var(--nm-orange) !important;
+    border-right: 1px solid var(--nm-border) !important;
+}
+
+.o_web_client .o_list_renderer thead th:hover {
+    color: #FFFFFF !important;
+}
+
+/* Cellules : grille visible et discrète */
+.o_web_client .o_list_renderer tbody td {
+    background-color: var(--nm-surface);
+    color: var(--nm-text) !important;
+    padding: 11px 12px !important;
+    border-bottom: 1px solid var(--nm-border-soft) !important;
+    border-right: 1px solid var(--nm-border-soft) !important;
+    vertical-align: middle;
+}
+
+.o_web_client .o_list_renderer thead th:last-child,
+.o_web_client .o_list_renderer tbody td:last-child {
+    border-right: 0 !important;
+}
+
+/* Lignes alternées */
+.o_web_client .o_list_renderer tbody tr.o_data_row:nth-child(even) > td {
+    background-color: #0F1C30;
+}
+
+/* Survol : teinte orange + liseré à gauche */
+.o_web_client .o_list_renderer tbody tr.o_data_row:hover > td {
+    background-color: #1C2B3F !important;
+}
+
+.o_web_client .o_list_renderer tbody tr.o_data_row:hover > td:first-child {
+    box-shadow: inset 3px 0 0 var(--nm-orange);
+}
+
+/* Ligne sélectionnée */
+.o_web_client .o_list_renderer tbody tr.o_data_row.o_data_row_selected > td {
+    background-color: var(--nm-surface-3) !important;
+}
+
+/* Lignes de regroupement */
+.o_web_client .o_list_renderer .o_group_header,
+.o_web_client .o_list_renderer .o_group_header td,
+.o_web_client .o_list_renderer .o_group_header th {
+    background-color: var(--nm-surface-2) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+/* Pied (totaux) */
+.o_web_client .o_list_renderer tfoot,
+.o_web_client .o_list_renderer tfoot td {
+    background-color: var(--nm-surface-2) !important;
+    color: var(--nm-orange) !important;
+    font-weight: 700;
+    border-top: 2px solid var(--nm-border) !important;
+}
+
+/* Nombres alignés à droite */
+.o_web_client .o_list_renderer .o_list_number,
+.o_web_client .o_list_renderer th.o_list_number_th {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tableaux dans un formulaire (one2many) : plus sobres */
+.o_web_client .o_form_view .o_list_renderer {
+    margin: 8px 0;
+    box-shadow: none;
+}
+
+.o_web_client .o_form_view .o_list_renderer tbody td {
+    background-color: var(--nm-surface);
+}
+
+/* Bouton "Ajouter une ligne" */
+.o_web_client .o_field_x2many_list_row_add a {
+    color: var(--nm-orange) !important;
+    font-weight: 600;
+}
+
+/* =====================================================================
+   7. VUE KANBAN
+   ===================================================================== */
+.o_web_client .o_kanban_renderer {
+    --Kanban-background: var(--nm-bg);
+    --KanbanGroup-background: var(--nm-bg);
+    background-color: var(--nm-bg) !important;
+    padding: 12px !important;
+}
+
+.o_web_client .o_kanban_record:not(.o_kanban_ghost) {
+    background-color: var(--nm-surface) !important;
+    color: var(--nm-text);
+    border: 1px solid var(--nm-border) !important;
+    border-radius: var(--nm-radius) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .30);
+    transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+.o_web_client .o_kanban_record:not(.o_kanban_ghost):hover {
+    border-color: var(--nm-orange) !important;
+    box-shadow: var(--nm-shadow);
+    transform: translateY(-2px);
+}
+
+.o_web_client .o_kanban_record .o_kanban_record_title,
+.o_web_client .o_kanban_record strong {
+    color: #FFFFFF !important;
+}
+
+.o_web_client .o_kanban_group .o_kanban_header_title,
+.o_web_client .o_kanban_group .o_column_title {
+    color: #FFFFFF !important;
+}
+
+/* =====================================================================
+   8. MENUS DÉROULANTS, FENÊTRES, INFOBULLES, CALENDRIER
+   ===================================================================== */
+.dropdown-menu,
+.o-dropdown--menu,
+.o_popover,
+.popover {
+    --dropdown-bg: var(--nm-surface-2);
+    --dropdown-color: var(--nm-text);
+    --dropdown-border-color: var(--nm-border);
+    --dropdown-link-color: var(--nm-text);
+    --dropdown-link-hover-color: #FFFFFF;
+    --dropdown-link-hover-bg: var(--nm-orange-soft);
+    --dropdown-link-active-color: var(--nm-orange);
+    --dropdown-link-active-bg: transparent;
+    --dropdown-header-color: var(--nm-text-muted);
+    --dropdown-divider-bg: var(--nm-border);
+    --popover-bg: var(--nm-surface-2);
+    --popover-border-color: var(--nm-border);
+    --popover-header-bg: var(--nm-surface-3);
+    --popover-header-color: #FFFFFF;
+    --popover-body-color: var(--nm-text);
+    --popover-arrow-border: var(--nm-border);
+}
+
+.o_web_client .dropdown-menu,
+.o_web_client .o-dropdown--menu {
+    background-color: var(--nm-surface-2) !important;
+    color: var(--nm-text);
+    border: 1px solid var(--nm-border) !important;
+    border-radius: var(--nm-radius) !important;
+    box-shadow: var(--nm-shadow) !important;
+    padding: 6px !important;
+}
+
+.o_web_client .dropdown-item {
+    color: var(--nm-text) !important;
+    border-radius: var(--nm-radius-sm);
+    padding: 7px 12px;
+}
+
+.o_web_client .dropdown-item:hover,
+.o_web_client .dropdown-item:focus,
+.o_web_client .dropdown-item.focus {
+    background-color: var(--nm-orange-soft) !important;
+    color: #FFFFFF !important;
+}
+
+.o_web_client .dropdown-item.active,
+.o_web_client .dropdown-item.selected {
+    background-color: transparent !important;
+    color: var(--nm-orange) !important;
+}
+
+.o_web_client .dropdown-header {
+    color: var(--nm-text-muted) !important;
+}
+
+.o_web_client .dropdown-divider {
+    border-color: var(--nm-border) !important;
+}
+
+/* Autocomplétion (champs many2one) */
+.o_web_client .o-autocomplete--dropdown-menu {
+    background-color: var(--nm-surface-2) !important;
+}
+
+.o_web_client .o-autocomplete--dropdown-item a {
+    color: var(--nm-text) !important;
+}
+
+.o_web_client .o-autocomplete--dropdown-item .ui-state-active,
+.o_web_client .o-autocomplete--dropdown-item a:hover {
+    background-color: var(--nm-orange-soft) !important;
+    color: #FFFFFF !important;
+}
+
+/* Fenêtres modales */
+.o_web_client .modal {
+    --modal-bg: var(--nm-surface);
+    --modal-color: var(--nm-text);
+    --modal-border-color: var(--nm-border);
+    --modal-header-border-color: var(--nm-border);
+    --modal-footer-border-color: var(--nm-border);
+}
+
+.o_web_client .modal-content {
+    background-color: var(--nm-surface) !important;
+    color: var(--nm-text);
+    border: 1px solid var(--nm-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .60) !important;
+    overflow: hidden;
+}
+
+.o_web_client .modal-header {
+    background-color: var(--nm-navbar) !important;
+    border-bottom: 3px solid var(--nm-orange) !important;
+}
+
+.o_web_client .modal-header .modal-title {
+    color: #FFFFFF !important;
+}
+
+.o_web_client .modal-header .btn-close {
+    filter: invert(1) grayscale(1) brightness(2);
+}
+
+.o_web_client .modal-body {
+    background-color: var(--nm-surface) !important;
+}
+
+.o_web_client .modal-footer {
+    background-color: var(--nm-surface-2) !important;
+    border-top: 1px solid var(--nm-border) !important;
+}
+
+.o_web_client .modal-backdrop.show {
+    opacity: .70;
+}
+
+/* Sélecteur de date */
+.o_web_client .o_datetime_picker {
+    background-color: var(--nm-surface-2) !important;
+    color: var(--nm-text);
+}
+
+.o_web_client .o_datetime_picker .o_date_item_cell {
+    color: var(--nm-text);
+}
+
+.o_web_client .o_datetime_picker .o_selected,
+.o_web_client .o_datetime_picker .o_select_start,
+.o_web_client .o_datetime_picker .o_select_end {
+    background-color: var(--nm-orange) !important;
+    color: var(--nm-navbar) !important;
+}
+
+/* Listes, cartes, badges, alertes */
+.o_web_client .list-group {
+    --list-group-bg: var(--nm-surface);
+    --list-group-color: var(--nm-text);
+    --list-group-border-color: var(--nm-border);
+    --list-group-action-hover-bg: var(--nm-surface-2);
+    --list-group-action-hover-color: #FFFFFF;
+}
+
+.o_web_client .card {
+    --card-bg: var(--nm-surface);
+    --card-border-color: var(--nm-border);
+    --card-cap-bg: var(--nm-surface-2);
+    color: var(--nm-text);
+}
+
+.o_web_client .badge {
+    border-radius: 999px;
+    font-weight: 600;
+    padding: .35em .75em;
+}
+
+.o_web_client .o_field_badge .badge,
+.o_web_client .o_field_selection_badge .badge {
+    border: 1px solid var(--nm-border);
+}
+
+.o_web_client .alert-info {
+    background-color: rgba(56, 189, 248, .10) !important;
+    border-color: rgba(56, 189, 248, .30) !important;
+    color: #BAE6FD !important;
+}
+
+.o_web_client .alert-warning {
+    background-color: var(--nm-orange-soft) !important;
+    border-color: rgba(242, 140, 40, .35) !important;
+    color: #FED7AA !important;
+}
+
+/* Notifications */
+.o_web_client .o_notification {
+    background-color: var(--nm-surface-2) !important;
+    color: var(--nm-text) !important;
+    border: 1px solid var(--nm-border) !important;
+    box-shadow: var(--nm-shadow) !important;
+}
+
+/* État "aucune donnée" */
+.o_web_client .o_view_nocontent {
+    background-color: transparent !important;
+}
+
+.o_web_client .o_view_nocontent .o_nocontent_help {
+    color: var(--nm-text-muted) !important;
+}
+
+.o_web_client .o_view_nocontent .o_view_nocontent_smiling_face::before,
+.o_web_client .o_view_nocontent .o_view_nocontent_empty_folder::before {
+    filter: invert(.85) hue-rotate(180deg);
+}
+
+/* =====================================================================
+   9. BARRE DE DÉFILEMENT
+   ===================================================================== */
+.o_web_client ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.o_web_client ::-webkit-scrollbar-track {
+    background: var(--nm-bg);
+}
+
+.o_web_client ::-webkit-scrollbar-thumb {
+    background: var(--nm-border);
+    border-radius: 10px;
+    border: 2px solid var(--nm-bg);
+}
+
+.o_web_client ::-webkit-scrollbar-thumb:hover {
+    background: var(--nm-orange);
+}
+
+.o_web_client * {
+    scrollbar-color: var(--nm-border) var(--nm-bg);
+}
+
+/* =====================================================================
+   10. TÉLÉPHONE (écrans de moins de 768px)
+   ===================================================================== */
+@media (max-width: 767.98px) {
+    :root,
+    .o_web_client {
+        --o-navbar-height: 48px;
+    }
+
+    .o_main_navbar .o_menu_brand {
+        font-size: 16px !important;
+        padding-right: 8px !important;
+    }
+
+    .o_main_navbar .o_menu_systray .o_nav_entry,
+    .o_main_navbar .o_menu_systray .dropdown-toggle {
+        font-size: 15px !important;
+    }
+
+    .o_web_client .o_control_panel {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    /* Tableaux et formulaires : pleine largeur */
+    .o_web_client .o_list_renderer {
+        margin: 8px 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .o_web_client .o_list_renderer thead th,
+    .o_web_client .o_list_renderer tbody td {
+        padding: 9px 8px !important;
+    }
+
+    .o_web_client .o_form_view .o_form_sheet {
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .o_web_client .o_kanban_renderer {
+        padding: 4px !important;
+    }
+
+    /* Désactiver l'effet "soulevé" au toucher */
+    .o_web_client .o_kanban_record:not(.o_kanban_ghost):hover {
+        transform: none;
+    }
+
+    /* Boutons plus faciles à toucher */
+    .o_web_client .o_form_statusbar .btn,
+    .o_web_client .o_control_panel .btn {
+        min-height: 40px;
+    }
+}
+
+/* =====================================================================
+   11. STATUT CLIQUABLE DES RÈGLEMENTS (liste)
+   ===================================================================== */
+.o_web_client .o_list_renderer .btn.nm-status {
+    border-radius: 999px !important;
+    padding: 3px 12px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    border: 1px solid transparent !important;
+    transition: transform .1s ease, filter .15s ease;
+}
+
+.o_web_client .o_list_renderer .btn.nm-status:hover {
+    filter: brightness(1.25);
+    transform: scale(1.05);
+}
+
+.o_web_client .o_list_renderer .btn.nm-status-draft {
+    background-color: rgba(56, 189, 248, .12) !important;
+    border-color: rgba(56, 189, 248, .45) !important;
+    color: #7DD3FC !important;
+}
+
+.o_web_client .o_list_renderer .btn.nm-status-paid {
+    background-color: rgba(34, 197, 94, .14) !important;
+    border-color: rgba(34, 197, 94, .50) !important;
+    color: #86EFAC !important;
+}

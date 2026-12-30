@@ -1,0 +1,20 @@
+{
+    'name': 'Nextmille - Driver Settlements',
+    'version': '18.0.1.3.0',
+    'summary': 'Manage drivers and their weekly settlements',
+    'author': 'Moustapha',
+    'category': 'Nextmille',
+    'license': 'LGPL-3',
+    'depends': ['base', 'web'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'report/settlement_report.xml',
+        'views/gestion_driver_views.xml',
+        'wizard/gestion_settlement_import_views.xml',
+        'views/gestion_settlement_views.xml',
+    ],
+    'application': True,
+    'installable': True,
+}

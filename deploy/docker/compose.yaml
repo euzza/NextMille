@@ -1,0 +1,67 @@
+# Nextmille (Odoo 18) with Docker.
+# On the server: cd /opt/nextmille/app/deploy/docker && docker compose up -d
+#
+# - "db"   : PostgreSQL 16, reachable only by Odoo (private network "nextmille_interne")
+# - "odoo" : Odoo 18 + the Nextmille modules (../../custom_addons, read-only)
+#            No port is opened on the server: only maree's Caddy reaches it, through the
+#            existing Docker network "maree_interne", under the name "nextmille-odoo".
+#
+# Data lives in Docker volumes (survive restarts, updates and "docker compose down"):
+#   nextmille_db-data   -> database
+#   nextmille_odoo-data -> attachments (logos, PDF...)
+# NEVER run "docker compose down -v": "-v" deletes the volumes, i.e. the data.
+#
+# Secrets (not in Git): .env (database password) and odoo.conf (master password),
+# created from .env.example and odoo.conf.example.
+
+name: nextmille
+
+services:
+  db:
+    # postgres:16, pinned to the exact image tested on 30/12/2026
+    image: postgres@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Put DB_PASSWORD in the .env file}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [interne]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    # odoo:18.0 (build 18.0-20261223), pinned to the exact image tested on 30/12/2026
+    image: odoo@sha256:ab5b3f619bb465b4474277ceb0f66e24a4b2c367e9c23e63a738eac49a76e8f4
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD:?Put DB_PASSWORD in the .env file}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ../../custom_addons:/mnt/extra-addons:ro
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+    networks:
+      interne: {}
+      proxy:
+        aliases: [nextmille-odoo]
+
+volumes:
+  db-data: {}
+  odoo-data: {}
+
+networks:
+  interne: {}
+  # The network of maree's Caddy (created by the maree project). Nextmille joins it;
+  # maree itself does not depend on Nextmille.
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-maree_interne}

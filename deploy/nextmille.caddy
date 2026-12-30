@@ -2,7 +2,7 @@
 # (mounted as /etc/caddy/nextmille.caddy by maree-compose.override.yaml, DEPLOIEMENT.md step 10).
 # Caddy obtains and renews the HTTPS certificate for this address by itself.
 # maree (77-216-195-210.sslip.io) is a separate site block: not affected.
-# host.docker.internal = the server itself, where Odoo listens on 172.17.0.1.
+# nextmille-odoo = the Nextmille Odoo container (deploy/docker/compose.yaml), on the maree_interne network.
 
 nextmille.77-216-195-210.sslip.io {
 	encode gzip
@@ -26,11 +26,11 @@ nextmille.77-216-195-210.sslip.io {
 
 	# Live updates (chat, notifications) go to the Odoo gevent port
 	handle /websocket* {
-		reverse_proxy host.docker.internal:8172
+		reverse_proxy nextmille-odoo:8072
 	}
 
 	handle {
-		reverse_proxy host.docker.internal:8169 {
+		reverse_proxy nextmille-odoo:8069 {
 			transport http {
 				read_timeout 720s
 				write_timeout 720s

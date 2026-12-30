@@ -4,15 +4,14 @@
 # Effect: maree's Caddy (service "web") also serves https://nextmille.77-216-195-210.sslip.io
 #   - maree's own Caddyfile (inside the image) is still loaded unchanged
 #   - the Nextmille site is added from /opt/nextmille/app/deploy/nextmille.caddy
-#   - host.docker.internal = the server itself, where Odoo listens (172.17.0.1:8169)
+#   - Caddy reaches the Nextmille Odoo container as "nextmille-odoo" on the maree_interne network
+#     (if Nextmille is stopped, maree keeps working normally)
 #
 # Roll back (maree back exactly as before):
 #   cd /opt/maree && rm compose.override.yaml && docker compose up -d --no-deps web
 services:
   web:
     command: ["caddy", "run", "--config", "/etc/caddy/avec-nextmille.Caddyfile", "--adapter", "caddyfile"]
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
       - /opt/nextmille/app/deploy/avec-nextmille.Caddyfile:/etc/caddy/avec-nextmille.Caddyfile:ro
       - /opt/nextmille/app/deploy/nextmille.caddy:/etc/caddy/nextmille.caddy:ro

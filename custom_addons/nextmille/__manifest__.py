@@ -1,6 +1,6 @@
 {
     'name': 'Nextmille - Driver Settlements',
-    'version': '18.0.1.4.0',
+    'version': '18.0.1.5.0',
     'summary': 'Manage drivers and their weekly settlements',
     'author': 'Moustapha',
     'category': 'Nextmille',

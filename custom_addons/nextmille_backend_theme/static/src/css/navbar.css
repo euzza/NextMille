@@ -1036,6 +1036,48 @@ body.o_web_client,
         padding: 4px 14px !important;
     }
 
+    /* Fenêtres (Import Loads, ajout d'un load) : Odoo met un fond blanc sur téléphone */
+    .o_web_client .modal .o_form_renderer,
+    .o_web_client .modal .o_form_view,
+    .o_web_client .modal .modal-body {
+        background-color: var(--nm-surface) !important;
+        color: var(--nm-text);
+    }
+
+    /* Menu latéral ☰ */
+    .o_web_client .o_burger_menu,
+    .o_web_client .o_burger_menu .o_burger_menu_content,
+    .o_web_client .o_burger_menu .o_sidebar_topbar {
+        background-color: var(--nm-surface) !important;
+        color: var(--nm-text) !important;
+    }
+
+    .o_web_client .o_burger_menu .o_sidebar_topbar {
+        background-color: var(--nm-navbar) !important;
+        border-bottom: 2px solid var(--nm-orange);
+    }
+
+    .o_web_client .o_burger_menu .o_burger_menu_content :is(a, button, .dropdown-item, span) {
+        color: var(--nm-text) !important;
+    }
+
+    .o_web_client .o_burger_menu .o_burger_menu_content :is(a, .dropdown-item).active,
+    .o_web_client .o_burger_menu .o_burger_menu_content :is(a, .dropdown-item):hover {
+        background-color: var(--nm-surface-3) !important;
+        color: var(--nm-orange) !important;
+    }
+
+    .o_web_client .o_burger_menu .o_sidebar_close,
+    .o_web_client .o_burger_menu .o_sidebar_topbar .fa-times,
+    .o_web_client .o_burger_menu .o_sidebar_topbar button:not(.btn-primary) {
+        color: var(--nm-text-strong) !important;
+    }
+
+    .o_web_client .o_burger_menu hr,
+    .o_web_client .o_burger_menu .border-bottom {
+        border-color: var(--nm-border) !important;
+    }
+
     /* Onglets du formulaire : Odoo met un fond blanc sur téléphone */
     .o_web_client .o_notebook_headers .nav-tabs {
         background-color: var(--nm-surface) !important;

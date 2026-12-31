@@ -58,7 +58,8 @@ class GestionSettlementImport(models.TransientModel):
     _name = 'gestion.settlement.import'
     _description = 'Import loads into a new settlement'
 
-    driver_id = fields.Many2one('gestion.driver', string='Driver', required=True)
+    # Checked in action_import, so "Preview" works before a driver is chosen
+    driver_id = fields.Many2one('gestion.driver', string='Driver')
     payment_date = fields.Date(string='Payment Date', required=True, default=fields.Date.context_today)
     raw_text = fields.Text(string='Loads to import',
                            help='Paste the loads copied from Amazon Relay or from WhatsApp.')
@@ -105,7 +106,8 @@ class GestionSettlementImport(models.TransientModel):
             rows = Markup()
             for load, reason in [(load, None) for load in to_import] + skipped:
                 rows += Markup(
-                    '<tr class="%s"><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+                    '<tr class="%s"><td>%s</td><td>%s</td><td class="d-none d-md-table-cell">%s</td><td>%s</td>'
+                    '<td class="d-none d-md-table-cell">%s</td>'
                     '<td class="text-end">%s</td><td>%s</td></tr>') % (
                     'text-decoration-line-through text-muted' if reason else '',
                     load['load_number'], load['pickup_location'],
@@ -115,12 +117,27 @@ class GestionSettlementImport(models.TransientModel):
                     '{:,.2f}'.format(load['amount']),
                     Markup('<span class="text-danger">%s</span>') % reason if reason else '✓')
             wizard.preview_html = Markup(
-                '<table class="table table-sm"><thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th>'
-                '<th>%s</th><th class="text-end">%s</th><th></th></tr></thead><tbody>%s</tbody></table>') % (
+                '<div class="table-responsive"><table class="table table-sm"><thead><tr><th>%s</th><th>%s</th>'
+                '<th class="d-none d-md-table-cell">%s</th><th>%s</th><th class="d-none d-md-table-cell">%s</th>'
+                '<th class="text-end">%s</th><th></th></tr></thead><tbody>%s</tbody></table></div>') % (
                 _('Load No.'), _('P/U'), _('P/U Date'), _('D/L'), _('D/L Date'), _('Amount'), rows)
+
+    def action_preview(self):
+        """Reopen the wizard so the preview is refreshed (useful on phones)."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Import Loads'),
+            'res_model': self._name,
+            'res_id': self.id,
+            'view_mode': 'form',
+            'target': 'new',
+        }
 
     def action_import(self):
         self.ensure_one()
+        if not self.driver_id:
+            raise UserError(_('Choose the driver first.'))
         to_import, skipped = self._analyse()
         if not to_import:
             raise UserError(_('There is no new load to import.'))

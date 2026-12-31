@@ -24,7 +24,10 @@
                 <field name="preview_html" nolabel="1" readonly="1"/>
                 <footer>
                     <button name="action_import" type="object" string="Create Settlement"
-                            class="btn-primary" invisible="load_count == 0"/>
+                            class="btn-primary"/>
+                    <!-- Phone: the preview only refreshes when leaving the text box; this button forces it -->
+                    <button name="action_preview" type="object" string="Preview" icon="fa-eye"
+                            class="btn-secondary"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>

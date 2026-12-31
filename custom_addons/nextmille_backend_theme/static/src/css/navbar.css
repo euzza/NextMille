@@ -1044,38 +1044,52 @@ body.o_web_client,
         color: var(--nm-text);
     }
 
-    /* Menu latéral ☰ */
-    .o_web_client .o_burger_menu,
-    .o_web_client .o_burger_menu .o_burger_menu_content,
-    .o_web_client .o_burger_menu .o_sidebar_topbar {
+    /* Menus latéraux sur téléphone : applications (☰ à gauche) et utilisateur (avatar) */
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar),
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_burger_menu_content,
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_sidebar_topbar {
         background-color: var(--nm-surface) !important;
         color: var(--nm-text) !important;
     }
 
-    .o_web_client .o_burger_menu .o_sidebar_topbar {
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_sidebar_topbar {
         background-color: var(--nm-navbar) !important;
         border-bottom: 2px solid var(--nm-orange);
     }
 
-    .o_web_client .o_burger_menu .o_burger_menu_content :is(a, button, .dropdown-item, span) {
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_burger_menu_content :is(a, button, .dropdown-item, span, li, .o_app) {
         color: var(--nm-text) !important;
     }
 
-    .o_web_client .o_burger_menu .o_burger_menu_content :is(a, .dropdown-item).active,
-    .o_web_client .o_burger_menu .o_burger_menu_content :is(a, .dropdown-item):hover {
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_burger_menu_content :is(a, .dropdown-item).active,
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_burger_menu_content :is(a, .dropdown-item):hover {
         background-color: var(--nm-surface-3) !important;
         color: var(--nm-orange) !important;
     }
 
-    .o_web_client .o_burger_menu .o_sidebar_close,
-    .o_web_client .o_burger_menu .o_sidebar_topbar .fa-times,
-    .o_web_client .o_burger_menu .o_sidebar_topbar button:not(.btn-primary) {
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_sidebar_close,
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_sidebar_topbar .fa-times,
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .o_sidebar_topbar button:not(.btn-primary) {
         color: var(--nm-text-strong) !important;
     }
 
-    .o_web_client .o_burger_menu hr,
-    .o_web_client .o_burger_menu .border-bottom {
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) hr,
+    .o_web_client :is(.o_burger_menu, .o_app_menu_sidebar) .border-bottom {
         border-color: var(--nm-border) !important;
+    }
+
+    .o_web_client .o_app_menu_sidebar .o_app.bg-primary-subtle,
+    .o_web_client .o_app_menu_sidebar .o_menu_sections_title {
+        background-color: var(--nm-surface-2) !important;
+    }
+
+    .o_web_client .o_app_menu_sidebar .o_sidebar_topbar .btn-primary,
+    .o_web_client .o_app_menu_sidebar .o_sidebar_topbar .btn-primary span {
+        color: var(--nm-navbar) !important;
+    }
+
+    .o_web_client .o_app_menu_sidebar .o_app_icon {
+        border-radius: 8px;
     }
 
     /* Onglets du formulaire : Odoo met un fond blanc sur téléphone */

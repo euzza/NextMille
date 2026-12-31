@@ -11,6 +11,7 @@ MONTHS = {m: i for i, m in enumerate(
 
 # One load as copied from Amazon Relay (with or without the WhatsApp "[time] name:" prefix):
 #   111669RPS  LOAD - COMPLETED  Dec 21 - Dec 22, 2026  SVA2->SVA2-SHUTTLE  0 MI
+#   113YGXQ4T  Load - Completed Dec 21 - Dec 22, 2026  MKE1->MKE1-SHUTTLE  0.62 MI   (phone app)
 #   $832.32
 LOAD_RE = re.compile(r"""
     (?P<load>[A-Z0-9]{5,20})\s+
@@ -20,7 +21,7 @@ LOAD_RE = re.compile(r"""
     (?P<origin>\S+?)\s*->\s*(?P<dest>\S+)\s+
     (?:[\d.,]+\s*MI\s+)?
     \$\s*(?P<amount>\d[\d,]*(?:\.\d{1,2})?)
-""", re.VERBOSE)
+""", re.VERBOSE | re.IGNORECASE)
 
 
 def _make_date(month, day, year):
@@ -43,8 +44,8 @@ def parse_loads(text):
             end_year - 1 if MONTHS.get(match['m1'][:3].lower(), 0) > MONTHS.get(match['m2'][:3].lower(), 0)
             else end_year)
         loads.append({
-            'load_number': match['load'],
-            'status': match['status'].strip(),
+            'load_number': match['load'].upper(),
+            'status': ' '.join(match['status'].split()).upper(),
             'pickup_location': match['origin'],
             'delivery_location': match['dest'],
             'pickup_date': _make_date(match['m1'], match['d1'], start_year),

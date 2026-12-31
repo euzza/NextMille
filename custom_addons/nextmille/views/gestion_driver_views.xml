@@ -56,7 +56,8 @@
         <field name="view_mode">list,kanban,form</field>
     </record>
 
-    <menuitem id="gestion_driver_menu_root" name="Nextmille" groups="group_nextmille_user"/>
+    <menuitem id="gestion_driver_menu_root" name="Nextmille" groups="group_nextmille_user"
+              web_icon="nextmille,static/description/icon.png"/>
     <menuitem id="gestion_driver_menu_main" name="Drivers"
               parent="gestion_driver_menu_root" action="gestion_driver_action"/>
 </odoo>

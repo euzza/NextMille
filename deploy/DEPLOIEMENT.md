@@ -158,7 +158,10 @@ rsync -av root@77.216.195.210:/var/backups/nextmille/ ~/nextmille_backups/serveu
 
 Sur votre ordinateur : `cd ~/Desktop/projet1 && git add . && git commit -m "Mon changement" && git push`
 
-Sur le serveur :
+Sur le serveur (une seule fois, car le dossier appartient à l'utilisateur `nextmille`) :
+`git config --global --add safe.directory /opt/nextmille/app`
+
+Puis à chaque mise à jour :
 ```bash
 /opt/nextmille/app/deploy/backup_nextmille.sh                     # sauvegarde avant
 git -C /opt/nextmille/app pull
